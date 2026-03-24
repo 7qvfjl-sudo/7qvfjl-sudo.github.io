@@ -1,0 +1,183 @@
+:root {
+    --bg-color: #1a0b2e;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-color: #e0e0e0;
+    --gold: #f39c12;
+    --light-gold: #f1c40f;
+    --btn-color: #8e44ad;
+    --btn-hover: #9b59b6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at center, #2c1654 0%, #1a0b2e 100%);
+    padding: 20px;
+}
+
+.container {
+    background: var(--card-bg);
+    border: 1px solid rgba(241, 196, 15, 0.2);
+    border-radius: 15px;
+    padding: 30px 20px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    color: var(--light-gold);
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+}
+
+header p {
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+    color: #bbb;
+}
+
+.crystal-ball {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 簡單的浮動動畫 */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 漸覽動畫 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 震動特效 */
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(8deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-8deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.shake-anim {
+    animation: shake 0.3s ease-in-out infinite;
+}
+
+button {
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    width: 80%;
+    max-width: 250px;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, var(--btn-color), #2980b9);
+    color: white;
+    box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4);
+}
+
+.primary-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(142, 68, 173, 0.6);
+}
+
+.primary-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--light-gold);
+    border: 2px solid var(--light-gold);
+    margin-top: 20px;
+}
+
+.secondary-btn:hover {
+    background: var(--light-gold);
+    color: var(--bg-color);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.active {
+    display: block;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.result-title {
+    color: var(--light-gold);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(241, 196, 15, 0.6);
+}
+
+.result-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* RWD: 手機版面變成單欄 */
+@media (max-width: 480px) {
+    .result-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.result-item {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: left;
+}
+
+.result-item h3 {
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.result-item p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.conclusion-box {
+    background: linear-gradient(135deg, rgba(241, 196, 15, 0.1), rgba(230, 126, 34, 0.1));
+    border-left: 4px solid var(--light-gold);
+    padding: 15px;
+    border-radius: 0 10px 10px 0;
+    font-style: italic;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}

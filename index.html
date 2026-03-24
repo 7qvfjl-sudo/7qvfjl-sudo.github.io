@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 神秘宇宙占卜 ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ 神秘宇宙占卜 ✨</h1>
+            <p>集中精神，點擊下方按鈕，窺探你今日的命運軌跡...</p>
+        </header>
+
+        <main>
+            <!-- 占卜首頁區塊 -->
+            <div id="draw-section" class="active">
+                <div class="crystal-ball">🔮</div>
+                <button id="draw-btn" class="primary-btn">抽取命運卡牌</button>
+            </div>
+
+            <!-- 結果區塊 -->
+            <div id="result-section" class="hidden">
+                <h2 id="result-title" class="result-title"></h2>
+                
+                <div class="result-cards">
+                    <div class="result-item">
+                        <h3>💼 工作</h3>
+                        <p id="result-work"></p>
+                    </div>
+                    <div class="result-item">
+                        <h3>📚 學業</h3>
+                        <p id="result-study"></p>
+                    </div>
+                    <div class="result-item">
+                        <h3>❤️ 愛情</h3>
+                        <p id="result-love"></p>
+                    </div>
+                    <div class="result-item">
+                        <h3>💰 金錢</h3>
+                        <p id="result-money"></p>
+                    </div>
+                </div>
+
+                <div class="conclusion-box">
+                    <p id="result-conclusion"></p>
+                </div>
+
+                <button id="reset-btn" class="secondary-btn">再占卜一次</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
